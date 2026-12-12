@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <button id="themeToggle" class="theme-toggle" aria-label="Tema Değiştir">☀️ Açık Mod</button>
   <header class="hero">
     <div class="container">
       <span class="badge">İKTİSAT • VERİ ANALİZİ • WEB UYGULAMALARI</span>
@@ -113,5 +114,21 @@
       <p>© 2026 Mehmet Altunboğa • Ankara, Türkiye</p>
     </div>
   </footer>
+  <script>
+  const toggleBtn = document.getElementById('themeToggle');
+  const body = document.body;
+
+  if (localStorage.getItem('theme') === 'light') {
+    body.classList.add('light-mode');
+    toggleBtn.textContent = '🌙 Gece Modu';
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('light-mode');
+    const isLight = body.classList.contains('light-mode');
+    toggleBtn.textContent = isLight ? '🌙 Gece Modu' : '☀️ Açık Mod';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+</script>
 </body>
 </html>
